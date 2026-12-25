@@ -1,93 +1,47 @@
-# Security Testing Application
+# DevSecOps pipeline demo
 
-This project contains intentionally vulnerable applications written in Java and Python for security testing purposes. It includes automated security scanning using various SAST (Static Application Security Testing) and DAST (Dynamic Application Security Testing) tools.
+[![Security scan](https://github.com/gitAkaal/devsecops-pipeline-demo/actions/workflows/security-scan.yml/badge.svg)](https://github.com/gitAkaal/devsecops-pipeline-demo/actions/workflows/security-scan.yml)
 
-⚠️ **WARNING**: These applications contain intentional security vulnerabilities. DO NOT deploy in production environments.
+Two small apps that are vulnerable on purpose, one in Java (Spring Boot) and one in Python (Flask), with GitHub Actions workflows that scan them.
 
-## Project Structure
+> **Warning:** these apps contain deliberate security holes. Run them only on your own machine or in an isolated lab. Never deploy them.
 
+## Scans
+
+| Workflow | Tool | Type | Runs |
+|---|---|---|---|
+| `security-scan.yml` | CodeQL (Java, Python) | SAST | Push to main, pull request, weekly, manual |
+| `security-scan.yml` | Bandit | SAST (Python) | Same |
+| `security-scan.yml` | pip-audit | Python dependencies | Same |
+| `semgrep.yml` | Semgrep | SAST | Pull request, manual. Needs a `SEMGREP_APP_TOKEN` secret |
+| `zap-full-scan.yml` | OWASP ZAP | DAST, against both running apps | Manual |
+
+Findings do not fail the build, because the apps are meant to have them. In a real project you would block on them. CodeQL results go to the Security tab; Bandit and pip-audit results are in the job log.
+
+## What is vulnerable
+
+| App | Examples |
+|---|---|
+| `python_wordstop/` | SQL injection, command injection, MD5 hashing, missing authorization check, hardcoded secret key, debug endpoint |
+| `java_wordstop/` | Command execution, SSRF, unsafe file upload, XML handling, information disclosure, outdated dependencies |
+
+## Run locally
+
+Python, on port 5000 (it listens on all network interfaces, so use an isolated network):
+
+```bash
+cd python_wordstop
+pip install -r requirements.txt
+python wordstop.py
 ```
-├── java_wordstop/              # Java vulnerable application
-│   └── src/main/java/com/wordstop/
-│       ├── WordStop.java       # Main vulnerable Java application
-│       └── URLFetcher.java     # SSRF vulnerable component
-└── python_wordstop/           # Python vulnerable application
-    ├── wordstop.py           # Main Flask application with vulnerabilities
-    └── test_wordstop.py      # Test file
+
+Java, on port 8080 (needs a JDK and Maven):
+
+```bash
+cd java_wordstop
+mvn spring-boot:run
 ```
 
-## Security Vulnerabilities
+## Licence
 
-The applications demonstrate various OWASP Top 10 vulnerabilities including:
-- Server-Side Request Forgery (SSRF)
-- SQL Injection
-- Command Injection
-- And more...
-
-## Automated Security Scanning
-
-This project uses GitHub Actions to automatically run security scans on code changes:
-
-### SAST Tools
-- **Bandit**: Python-specific security scanner for detecting common security issues
-- **OWASP Dependency Check**: Identifies known vulnerabilities in project dependencies
-- **Trivy**: Multi-purpose security scanner for:
-  - File system scanning
-  - Container image vulnerabilities
-  - Infrastructure as Code (IaC) issues
-  - Secret detection
-
-### DAST Tools
-- **OWASP ZAP**: Performs dynamic security testing on running applications
-  - Automated vulnerability scanning
-  - API security testing
-  - Configurable alert filtering
-
-### Container Security
-- Docker image scanning with Trivy
-- Software Bill of Materials (SBOM) generation
-- Container configuration assessment
-- Multi-stage build security
-
-## Workflow Features
-
-- Runs automatically on push to main and pull requests
-- Manual trigger support with customizable options:
-  - Scan type selection (SAST/DAST/All)
-  - Severity level filtering
-  - Target path specification
-- Intelligent file change detection
-- Parallel execution of security tools
-- Comprehensive scan reports and artifacts
-- GitHub Container Registry integration
-- Secure variable handling and sanitization
-
-## Usage
-
-1. For local development:
-   ```bash
-   # Python application
-   cd python_wordstop
-   pip install flask
-   python -m flask run
-
-   # Java application
-   cd java_wordstop
-   ./mvnw spring-boot:run   # If using Spring Boot
-   ```
-
-2. View security scan results:
-   - Go to GitHub Actions tab
-   - Select the latest workflow run
-   - Download scan artifacts for detailed reports
-
-## Security Reports
-
-Security scan reports are saved as artifacts for each commit and pull request. You can find them:
-1. In the GitHub Actions workflow run
-2. Under the "Artifacts" section of each run
-3. Reports are organized by tool (Bearer, Bandit, Trivy, ZAP)
-
-## Note
-
-This is a testing application designed to demonstrate security vulnerabilities. It should only be used in controlled testing environments.
+[MIT](LICENSE)
