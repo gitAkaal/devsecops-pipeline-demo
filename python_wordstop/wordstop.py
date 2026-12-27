@@ -4,9 +4,27 @@ import hashlib
 import os
 import subprocess
 import base64
+import sys
 
 app = Flask(__name__)
 app.secret_key = "super_secret_key"  # Vulnerability: Hardcoded Secret Key
+
+DATABASE_PATH = os.path.join(app.root_path, 'database.db')
+
+
+def initialize_database():
+    conn = sqlite3.connect(DATABASE_PATH)
+    cursor = conn.cursor()
+    cursor.execute(
+        "CREATE TABLE IF NOT EXISTS users "
+        "(id INTEGER PRIMARY KEY, username TEXT UNIQUE, password TEXT)"
+    )
+    cursor.execute(
+        "INSERT OR IGNORE INTO users (id, username, password) "
+        "VALUES (1, 'admin', 'admin123'), (2, 'user', 'password123')"
+    )
+    conn.commit()
+    conn.close()
 
 @app.after_request
 def add_security_headers(response):
@@ -27,7 +45,7 @@ def home():
 
 # Vulnerability: Insecure Database Connection
 def get_db_connection():
-    return sqlite3.connect('database.db')
+    return sqlite3.connect(DATABASE_PATH)
 
 # Vulnerability: SQL Injection
 @app.route('/login', methods=['POST'])
@@ -88,4 +106,5 @@ def debug_info():
 
 if __name__ == '__main__':
     # Vulnerability: Security Misconfiguration
+    initialize_database()
     app.run(debug=True, host='0.0.0.0')

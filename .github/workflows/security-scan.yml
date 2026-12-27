@@ -46,10 +46,20 @@ jobs:
           python-version: "3.12"
       - run: pip install bandit==1.9.4 pip-audit==2.10.1
       # The app is vulnerable on purpose, so findings are reported, not fatal.
+      - name: Python tests
+        run: python -m unittest discover -s python_wordstop -p 'test*.py'
       - name: Bandit (code)
-        run: bandit -r python_wordstop --exit-zero
+        run: bandit -r python_wordstop -f json -o bandit-report.json --exit-zero
       - name: pip-audit (dependencies)
-        run: pip-audit -r python_wordstop/requirements.txt || echo "::warning::pip-audit reported a problem, see the log"
+        run: pip-audit -r python_wordstop/requirements.txt --format json -o pip-audit-report.json || echo "::warning::pip-audit reported a problem, see the artifact"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: always()
+        with:
+          name: python-security-reports
+          path: |
+            bandit-report.json
+            pip-audit-report.json
+          if-no-files-found: warn
 
   java-build:
     name: Java build
@@ -58,5 +68,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: mvn -B -q package
+      - uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
+        with:
+          distribution: temurin
+          java-version: "11"
+          cache: maven
+          cache-dependency-path: java_wordstop/pom.xml
+      - run: mvn -B test
         working-directory: java_wordstop

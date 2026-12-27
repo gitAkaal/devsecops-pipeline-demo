@@ -7,6 +7,8 @@ on:
     branches: [main]
     paths:
       - .github/workflows/semgrep.yml
+      - python_wordstop/**
+      - java_wordstop/**
 
 permissions:
   contents: read
@@ -14,8 +16,6 @@ permissions:
 jobs:
   semgrep:
     name: semgrep/ci
-    # Pull requests from forks do not get the token, so the scan cannot run there.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     container:
       image: semgrep/semgrep@sha256:2408c330d17e5454690bb878ecbe48161ca20dca131c763128f0dc4b01e27d40

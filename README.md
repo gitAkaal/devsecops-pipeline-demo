@@ -42,6 +42,32 @@ cd java_wordstop
 mvn spring-boot:run
 ```
 
+The Python app initializes a local SQLite database automatically.
+
+To keep both demo apps loopback-only:
+
+```bash
+docker compose up --build
+```
+
+## Tests
+
+Run the Python test suite:
+
+```bash
+python -m unittest discover -s python_wordstop -p 'test*.py'
+```
+
+## Safety and findings
+
+Do not expose these apps to untrusted networks. Docker Compose binds the ports to
+`127.0.0.1` only, but the applications remain vulnerable by design.
+
+Scanner findings are reported without failing the build. CI also runs the Python
+and Java test/build steps; treat failures in those steps as regressions. A hardened
+deployment should replace the demo dependencies and vulnerable implementations
+rather than suppressing scan results.
+
 ## Licence
 
 [MIT](LICENSE)
