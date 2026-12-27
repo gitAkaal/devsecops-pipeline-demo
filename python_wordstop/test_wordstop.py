@@ -44,6 +44,24 @@ class WordStopTestCase(unittest.TestCase):
             count = conn.execute('SELECT COUNT(*) FROM users').fetchone()[0]
         self.assertGreaterEqual(count, 2)
 
+    def test_health_endpoint(self):
+        response = self.client.get('/health')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.get_json()['status'], 'UP')
+
+    def test_sql_injection_payload_is_reachable(self):
+        response = self.client.post(
+            '/login',
+            data={'username': "' OR 1=1 --", 'password': 'anything'},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.get_json()['status'], 'success')
+
+    def test_profile_endpoint_does_not_require_authentication(self):
+        response = self.client.get('/user/1/profile')
+        self.assertEqual(response.status_code, 200)
+        self.assertIsNotNone(response.get_json()['user'])
+
 
 if __name__ == '__main__':
     unittest.main()
