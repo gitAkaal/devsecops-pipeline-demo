@@ -1,5 +1,5 @@
 # Build stage
-FROM maven:3.8-openjdk-11 as builder
+FROM maven:3.9-eclipse-temurin-11 AS builder
 
 WORKDIR /app
 COPY java_wordstop/pom.xml .
@@ -8,7 +8,7 @@ COPY java_wordstop/src ./src
 RUN mvn clean package
 
 # Run stage
-FROM openjdk:11-jre-slim
+FROM eclipse-temurin:11-jre-jammy
 
 WORKDIR /app
 COPY --from=builder /app/target/*.jar app.jar

@@ -4,10 +4,12 @@ WORKDIR /app
 
 COPY python_wordstop/requirements.txt .
 RUN pip install -r requirements.txt
-RUN pip install pandas
 
 COPY python_wordstop/ .
 
+RUN chown -R 65532:65532 /app
+USER 65532:65532
+
 EXPOSE 5000
 
-CMD ["python", "-m", "flask", "run", "--host=0.0.0.0"]
+CMD ["python", "wordstop.py"]
