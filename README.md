@@ -13,10 +13,16 @@ Two small apps that are vulnerable on purpose, one in Java (Spring Boot) and one
 | `security-scan.yml` | CodeQL (Java, Python) | SAST | Push to main, pull request, weekly, manual |
 | `security-scan.yml` | Bandit | SAST (Python) | Same |
 | `security-scan.yml` | pip-audit | Python dependencies | Same |
-| `semgrep.yml` | Semgrep | SAST | Pull request, manual. Needs a `SEMGREP_APP_TOKEN` secret |
+| `semgrep.yml` | Semgrep | SAST | Pull request, push to main, manual. Uses a token when configured |
 | `zap-full-scan.yml` | OWASP ZAP | DAST, against both running apps | Manual |
 
-Findings do not fail the build, because the apps are meant to have them. In a real project you would block on them. CodeQL results go to the Security tab; Bandit and pip-audit results are in the job log.
+## Pipeline profiles
+
+This repository documents advisory, gated, and split PR/release styles in
+[`docs/pipeline-profiles.md`](docs/pipeline-profiles.md). The default workflows
+are advisory; `Optional pipeline gate` can demonstrate blocking policy manually.
+
+Findings do not fail the build, because the apps are meant to have them. In a real project you would block on them. CodeQL results go to the Security tab; Bandit, pip-audit, and test reports are uploaded as workflow artifacts.
 
 ## What is vulnerable
 
@@ -24,6 +30,9 @@ Findings do not fail the build, because the apps are meant to have them. In a re
 |---|---|
 | `python_wordstop/` | SQL injection, command injection, MD5 hashing, missing authorization check, hardcoded secret key, debug endpoint |
 | `java_wordstop/` | Command execution, SSRF, unsafe file upload, XML handling, information disclosure, outdated dependencies |
+
+Each app exposes `/health` for container and pipeline monitoring. The health
+endpoints report demo availability only and do not replace application security tests.
 
 ## Run locally
 
@@ -55,7 +64,7 @@ docker compose up --build
 Run the Python test suite:
 
 ```bash
-python -m unittest discover -s python_wordstop -p 'test*.py'
+pytest python_wordstop/test_wordstop.py --junitxml=python-test-results.xml
 ```
 
 ## Safety and findings

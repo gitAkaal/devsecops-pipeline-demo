@@ -9,7 +9,10 @@ import sys
 app = Flask(__name__)
 app.secret_key = "super_secret_key"  # Vulnerability: Hardcoded Secret Key
 
-DATABASE_PATH = os.path.join(app.root_path, 'database.db')
+DATABASE_PATH = os.getenv(
+    'WORDSTOP_DB_PATH',
+    os.path.join(app.root_path, 'database.db'),
+)
 
 
 def initialize_database():
@@ -37,6 +40,11 @@ def add_security_headers(response):
     response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
     response.headers['Pragma'] = 'no-cache'
     return response
+
+# Container and monitoring health check
+@app.route('/health')
+def health():
+    return jsonify({"status": "UP"})
 
 # Root endpoint for ZAP testing
 @app.route('/')
@@ -108,3 +116,5 @@ if __name__ == '__main__':
     # Vulnerability: Security Misconfiguration
     initialize_database()
     app.run(debug=True, host='0.0.0.0')
+else:
+    initialize_database()

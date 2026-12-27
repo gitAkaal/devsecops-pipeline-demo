@@ -44,10 +44,10 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - run: pip install bandit==1.9.4 pip-audit==2.10.1
+      - run: pip install -r python_wordstop/requirements.txt bandit==1.9.4 pip-audit==2.10.1 pytest==8.3.5
       # The app is vulnerable on purpose, so findings are reported, not fatal.
       - name: Python tests
-        run: python -m unittest discover -s python_wordstop -p 'test*.py'
+        run: pytest python_wordstop/test_wordstop.py --junitxml=python-test-results.xml
       - name: Bandit (code)
         run: bandit -r python_wordstop -f json -o bandit-report.json --exit-zero
       - name: pip-audit (dependencies)
@@ -59,6 +59,7 @@ jobs:
           path: |
             bandit-report.json
             pip-audit-report.json
+            python-test-results.xml
           if-no-files-found: warn
 
   java-build:
@@ -76,3 +77,9 @@ jobs:
           cache-dependency-path: java_wordstop/pom.xml
       - run: mvn -B test
         working-directory: java_wordstop
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: always()
+        with:
+          name: java-test-results
+          path: java_wordstop/target/surefire-reports/*
+          if-no-files-found: warn
