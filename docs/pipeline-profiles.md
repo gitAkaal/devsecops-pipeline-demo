@@ -59,6 +59,10 @@ Environments named `staging-simulation` and `production-simulation` and add
 required reviewers in repository settings. Without those environment rules the
 workflow only demonstrates artifact verification; it still performs no deploy.
 
+To publish the guide, a repository administrator must enable GitHub Pages and
+select **GitHub Actions** as the build source under **Settings → Pages**. The
+Pages workflow deploys `site/` after that one-time repository setup.
+
 ## Safety and policy
 
 The Python and Java apps are deliberately vulnerable and their credentials and

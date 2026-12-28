@@ -80,7 +80,9 @@ mvn test
 
 The static website is published from `site/` to GitHub Pages by
 [`pages.yml`](.github/workflows/pages.yml) whenever the site or its guide changes
-on `main`.
+on `main`. For first-time setup, a repository administrator must set **Settings
+→ Pages → Build and deployment → Source** to **GitHub Actions**; the workflow
+cannot enable Pages for a repository.
 
 ## Safety and findings
 

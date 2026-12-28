@@ -1,47 +1,49 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A hands-on catalog of six DevSecOps pipeline patterns using GitHub Actions.">
+  <meta name="description" content="A free, open-source field guide to six DevSecOps pipeline patterns, with runnable GitHub Actions examples and inspectable artifacts.">
+  <meta property="og:title" content="DevSecOps Pipeline Patterns">
+  <meta property="og:description" content="Six practical GitHub Actions pipeline patterns. Compare triggers, gates, and evidence.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gitakaal.github.io/devsecops-pipeline-demo/">
+  <meta name="theme-color" content="#ffffff">
   <title>DevSecOps Pipeline Patterns</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231b2634'/%3E%3Cpath d='M7 9h18M7 16h18M7 23h18' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M6 24 26 8' stroke='%23c7322b' stroke-width='3'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#top"><span class="brand-mark">D</span> Pipeline Lab</a>
-    <nav aria-label="Main navigation">
+  <header class="top">
+    <a class="mark" href="#top">DevSecOps Patterns</a>
+    <nav aria-label="Page navigation">
       <a href="#patterns">Patterns</a>
-      <a href="#evidence">Artifacts</a>
-      <a href="#references">References</a>
-      <a class="github-link" href="https://github.com/gitAkaal/devsecops-pipeline-demo">GitHub ↗</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#policy">Policy</a>
+      <a href="https://github.com/gitAkaal/devsecops-pipeline-demo">GitHub</a>
     </nav>
   </header>
 
   <main id="top">
     <section class="hero">
-      <p class="eyebrow"><span class="pulse"></span> OPEN SOURCE LEARNING LAB</p>
-      <h1>One codebase.<br><span>Six ways to ship securely.</span></h1>
-      <p class="intro">Explore how teams shape DevSecOps pipelines around different events, risk decisions, and release evidence—not just different scanners.</p>
+      <p class="eyebrow">A FREE, OPEN-SOURCE FIELD GUIDE</p>
+      <h1>One codebase.<br><span class="accent">Six ways to ship securely.</span></h1>
+      <p class="intro">A hands-on comparison of DevSecOps pipeline patterns. See how teams change triggers, gates, and evidence—not just which scanner they run.</p>
       <div class="hero-actions">
-        <a class="button primary" href="#patterns">Explore the patterns <span>↓</span></a>
-        <a class="button secondary" href="https://github.com/gitAkaal/devsecops-pipeline-demo/tree/main/.github/workflows">Browse workflow YAML ↗</a>
+        <a class="button primary" href="#patterns">Explore the patterns</a>
+        <a class="button secondary" href="https://github.com/gitAkaal/devsecops-pipeline-demo/tree/main/.github/workflows">Read the workflows</a>
       </div>
       <div class="hero-note">
-        <span class="warning-icon">!</span>
-        <p><strong>Intentionally vulnerable lab.</strong> The Java and Python apps contain deliberate security flaws. Run locally or in an isolated environment. Never deploy them.</p>
+        <strong>Safety note.</strong>
+        <p>The Java and Python apps contain deliberate vulnerabilities. Run them only in an isolated lab. Never deploy them.</p>
       </div>
-      <div class="hero-orbit orbit-one"></div>
-      <div class="hero-orbit orbit-two"></div>
     </section>
 
     <section class="section" id="patterns">
       <div class="section-heading">
-        <div>
-          <p class="eyebrow">PIPELINE CATALOG</p>
-          <h2>Six patterns, six decisions</h2>
-        </div>
-        <p class="section-summary">Each example uses GitHub Actions and leaves artifacts you can inspect in the workflow run.</p>
+        <p class="eyebrow">THE CATALOG</p>
+        <h2 id="patterns-title">Six patterns, six decisions</h2>
+        <p class="section-summary">Each example uses GitHub Actions and leaves evidence you can inspect in the run.</p>
       </div>
 
       <div class="cards">
@@ -98,10 +100,10 @@
 
     <section class="evidence-section" id="evidence">
       <div class="evidence-copy">
-        <p class="eyebrow">MAKE PIPELINES AUDITABLE</p>
+        <p class="eyebrow">KEEP THE EVIDENCE</p>
         <h2>Every run leaves<br>something to review.</h2>
         <p>Build status is only one output. Download the evidence from Actions to compare test results, findings, software inventory, and release integrity.</p>
-        <a class="text-link" href="https://github.com/gitAkaal/devsecops-pipeline-demo/actions">Open workflow runs ↗</a>
+        <a class="text-link" href="https://github.com/gitAkaal/devsecops-pipeline-demo/actions">Inspect workflow runs</a>
       </div>
       <div class="artifact-list">
         <div><span class="file-icon">XML</span><p><strong>Test reports</strong><small>JUnit and Surefire results</small></p><span class="file-kind">QUALITY</span></div>
@@ -111,33 +113,33 @@
       </div>
     </section>
 
-    <section class="policy-section">
-      <div class="policy-mark">↗</div>
+    <section class="policy-section" id="policy">
+      <div class="policy-mark">!</div>
       <div>
         <p class="eyebrow">POLICY IS A CHOICE</p>
         <h2>Advisory first. Gate with intent.</h2>
         <p>Expected vulnerabilities make this lab's scan results advisory. The optional gate workflow lets you compare advisory and blocking behavior. In real systems, baseline existing debt, document expiring exceptions, then block selected new or severe findings.</p>
       </div>
-      <a class="button secondary" href="https://github.com/gitAkaal/devsecops-pipeline-demo/blob/main/.github/workflows/pipeline-gate.yml">See policy workflow ↗</a>
+      <a class="button secondary" href="https://github.com/gitAkaal/devsecops-pipeline-demo/blob/main/.github/workflows/pipeline-gate.yml">See policy workflow</a>
     </section>
 
     <section class="references" id="references">
-      <p class="eyebrow">DESIGNED AROUND ESTABLISHED GUIDANCE</p>
+      <p class="eyebrow">FURTHER READING</p>
       <h2>Useful references</h2>
       <div class="reference-links">
-        <a href="https://dora.dev/capabilities/"><span>DORA</span>Delivery capabilities <b>↗</b></a>
-        <a href="https://csrc.nist.gov/pubs/sp/800/218/final"><span>NIST</span>Secure Software Development Framework <b>↗</b></a>
-        <a href="https://slsa.dev/spec/v1.1/levels"><span>SLSA</span>Build levels and provenance <b>↗</b></a>
-        <a href="https://docs.github.com/en/actions/reference/security/secure-use"><span>GITHUB</span>Secure use of Actions <b>↗</b></a>
+        <a href="https://dora.dev/capabilities/"><span>DORA</span>Delivery capabilities</a>
+        <a href="https://csrc.nist.gov/pubs/sp/800/218/final"><span>NIST</span>Secure Software Development Framework</a>
+        <a href="https://slsa.dev/spec/v1.1/levels"><span>SLSA</span>Build levels and provenance</a>
+        <a href="https://docs.github.com/en/actions/reference/security/secure-use"><span>GITHUB</span>Secure use of Actions</a>
       </div>
       <p class="reference-note">These frameworks describe practices and assurance goals; they do not prescribe a universal number of workflows.</p>
     </section>
   </main>
 
   <footer>
-    <a class="brand" href="#top"><span class="brand-mark">D</span> Pipeline Lab</a>
-    <p>Learn the patterns. Inspect the evidence. Keep the vulnerable apps isolated.</p>
-    <a href="https://github.com/gitAkaal/devsecops-pipeline-demo">Source repository ↗</a>
+    <a class="mark" href="#top">DevSecOps Patterns</a>
+    <p>Free to use. Open source. Keep the vulnerable apps isolated.</p>
+    <a href="https://github.com/gitAkaal/devsecops-pipeline-demo">Source repository</a>
   </footer>
 </body>
 </html>
