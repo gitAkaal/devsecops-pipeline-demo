@@ -1,28 +1,30 @@
-# DevSecOps pipeline demo
+# DevSecOps Pipeline Patterns
 
 [![Security scan](https://github.com/gitAkaal/devsecops-pipeline-demo/actions/workflows/security-scan.yml/badge.svg)](https://github.com/gitAkaal/devsecops-pipeline-demo/actions/workflows/security-scan.yml)
 
-Two small apps that are vulnerable on purpose, one in Java (Spring Boot) and one in Python (Flask), with GitHub Actions workflows that scan them.
+**Compare six practical DevSecOps pipeline patterns** using the same intentionally
+vulnerable Java (Spring Boot) and Python (Flask) lab applications.
+
+🌐 **Website:** [DevSecOps Pipeline Patterns](https://gitakaal.github.io/devsecops-pipeline-demo/)
 
 > **Warning:** these apps contain deliberate security holes. Run them only on your own machine or in an isolated lab. Never deploy them.
 
-## Scans
+## The six pipeline patterns
 
-| Workflow | Tool | Type | Runs |
+| Pattern | Workflow | Trigger | Example evidence |
 |---|---|---|---|
-| `security-scan.yml` | CodeQL (Java, Python) | SAST | Push to main, pull request, weekly, manual |
-| `security-scan.yml` | Bandit | SAST (Python) | Same |
-| `security-scan.yml` | pip-audit | Python dependencies | Same |
-| `semgrep.yml` | Semgrep | SAST | Pull request, push to main, manual. Uses a token when configured |
-| `zap-full-scan.yml` | OWASP ZAP | DAST, against both running apps | Manual |
+| PR fast feedback | [`pr-validation.yml`](.github/workflows/pr-validation.yml) | Pull request | Python and Java test reports |
+| Continuous integration | [`ci-build.yml`](.github/workflows/ci-build.yml) | Main push, manual | App packages, checksums, tests |
+| Continuous security | [`security-scan.yml`](.github/workflows/security-scan.yml), [`semgrep.yml`](.github/workflows/semgrep.yml) | PR, main, weekly, manual | CodeQL, Semgrep, Bandit, dependency findings |
+| Container supply chain | [`container-supply-chain.yml`](.github/workflows/container-supply-chain.yml) | PR, main, manual | Image SBOMs and Trivy reports |
+| Dynamic security testing | [`zap-full-scan.yml`](.github/workflows/zap-full-scan.yml) | Manual | ZAP reports for both apps |
+| Release promotion simulation | [`release-simulation.yml`](.github/workflows/release-simulation.yml) | Manual | Checksummed candidate and provenance |
 
-## Pipeline profiles
-
-This repository documents advisory, gated, and split PR/release styles in
-[`docs/pipeline-profiles.md`](docs/pipeline-profiles.md). The default workflows
-are advisory; `Optional pipeline gate` can demonstrate blocking policy manually.
-
-Findings do not fail the build, because the apps are meant to have them. In a real project you would block on them. CodeQL results go to the Security tab; Bandit, pip-audit, and test reports are uploaded as workflow artifacts.
+The scan examples are advisory because expected vulnerabilities are part of the
+lab. [`pipeline-gate.yml`](.github/workflows/pipeline-gate.yml) separately
+demonstrates advisory versus blocking policy. For full workflow details,
+artifacts, and safety guidance, see the [pipeline guide](docs/pipeline-profiles.md)
+or [open the hosted site](https://gitakaal.github.io/devsecops-pipeline-demo/).
 
 ## What is vulnerable
 
@@ -66,6 +68,19 @@ Run the Python test suite:
 ```bash
 pytest python_wordstop/test_wordstop.py --junitxml=python-test-results.xml
 ```
+
+Run the Java test suite:
+
+```bash
+cd java_wordstop
+mvn test
+```
+
+## Website
+
+The static website is published from `site/` to GitHub Pages by
+[`pages.yml`](.github/workflows/pages.yml) whenever the site or its guide changes
+on `main`.
 
 ## Safety and findings
 
