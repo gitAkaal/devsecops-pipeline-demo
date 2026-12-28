@@ -2,8 +2,10 @@
 
 [![Security scan](https://github.com/gitAkaal/devsecops-pipeline-demo/actions/workflows/security-scan.yml/badge.svg)](https://github.com/gitAkaal/devsecops-pipeline-demo/actions/workflows/security-scan.yml)
 
-**Compare six practical DevSecOps pipeline patterns** using the same intentionally
-vulnerable Java (Spring Boot) and Python (Flask) lab applications.
+**Compare six runnable DevSecOps pipeline patterns** using the same intentionally
+vulnerable Java (Spring Boot) and Python (Flask) lab applications. The companion
+security-tool map covers 22 control families across planning, code, build,
+release, deployment, and runtime.
 
 🌐 **Website:** [DevSecOps Pipeline Patterns](https://gitakaal.github.io/devsecops-pipeline-demo/)
 
@@ -23,8 +25,15 @@ vulnerable Java (Spring Boot) and Python (Flask) lab applications.
 The scan examples are advisory because expected vulnerabilities are part of the
 lab. [`pipeline-gate.yml`](.github/workflows/pipeline-gate.yml) separately
 demonstrates advisory versus blocking policy. For full workflow details,
-artifacts, and safety guidance, see the [pipeline guide](docs/pipeline-profiles.md)
-or [open the hosted site](https://gitakaal.github.io/devsecops-pipeline-demo/).
+artifacts, and safety guidance, see the [pipeline guide](docs/pipeline-profiles.md).
+For tool placement, purpose, representative open-source/commercial options, and
+recommended evidence, see the [security-tool map](docs/security-tool-map.md) or
+[open the hosted site](https://gitakaal.github.io/devsecops-pipeline-demo/).
+
+The market changes too quickly for a complete vendor inventory. The map is a
+curated set of major tool families and examples, not an endorsement or a claim
+that every listed product is configured in this repository. It also distinguishes
+pipeline checks from controls that belong in cloud and runtime operations.
 
 ## What is vulnerable
 

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A free, open-source field guide to six DevSecOps pipeline patterns, with runnable GitHub Actions examples and inspectable artifacts.">
+  <meta name="description" content="A free field guide to six runnable DevSecOps pipeline patterns and a curated map of security tools across the software lifecycle.">
   <meta property="og:title" content="DevSecOps Pipeline Patterns">
-  <meta property="og:description" content="Six practical GitHub Actions pipeline patterns. Compare triggers, gates, and evidence.">
+  <meta property="og:description" content="Six runnable GitHub Actions patterns and a practical security-tool map from design through runtime.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://gitakaal.github.io/devsecops-pipeline-demo/">
   <meta name="theme-color" content="#ffffff">
@@ -20,6 +20,7 @@
       <a href="#patterns">Patterns</a>
       <a href="#evidence">Evidence</a>
       <a href="#policy">Policy</a>
+      <a href="security-tools.html">Tool map</a>
       <a href="https://github.com/gitAkaal/devsecops-pipeline-demo">GitHub</a>
     </nav>
   </header>
@@ -28,7 +29,7 @@
     <section class="hero">
       <p class="eyebrow">A FREE, OPEN-SOURCE FIELD GUIDE</p>
       <h1>One codebase.<br><span class="accent">Six ways to ship securely.</span></h1>
-      <p class="intro">A hands-on comparison of DevSecOps pipeline patterns. See how teams change triggers, gates, and evidence—not just which scanner they run.</p>
+      <p class="intro">A hands-on comparison of six runnable pipeline patterns, plus a curated map of security controls and tools from design through runtime. Compare triggers, gates, and evidence—not just scanner brands.</p>
       <div class="hero-actions">
         <a class="button primary" href="#patterns">Explore the patterns</a>
         <a class="button secondary" href="https://github.com/gitAkaal/devsecops-pipeline-demo/tree/main/.github/workflows">Read the workflows</a>
@@ -42,7 +43,7 @@
     <section class="section" id="patterns">
       <div class="section-heading">
         <p class="eyebrow">THE CATALOG</p>
-        <h2 id="patterns-title">Six patterns, six decisions</h2>
+        <h2 id="patterns-title">Six runnable patterns, distinct decisions</h2>
         <p class="section-summary">Each example uses GitHub Actions and leaves evidence you can inspect in the run.</p>
       </div>
 
@@ -98,6 +99,84 @@
       </div>
     </section>
 
+    <section class="section tool-overview" id="tool-map">
+      <p class="eyebrow">BEYOND THE BUILD</p>
+      <h2>One map for the whole security lifecycle</h2>
+      <p class="section-summary">The workflows show delivery mechanics. The companion catalog maps 22 security-control families—including SAST, SCA, secrets, APIs, IaC, containers, Kubernetes, cloud posture, runtime detection, and compliance—to the stage where each is most useful.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="security-tools.html">Explore the security tool map</a>
+        <a class="button secondary" href="https://github.com/gitAkaal/devsecops-pipeline-demo/blob/main/docs/security-tool-map.md">Read the detailed guide</a>
+      </div>
+      <p class="reference-note">The tool list is curated and representative, not every vendor or product on the market. Product capabilities and plan availability change; verify before adopting. Not every listed product is configured in this demo.</p>
+    </section>
+
+    <section class="section" id="reference-patterns">
+      <div class="section-heading">
+        <p class="eyebrow">ADDITIONAL PIPELINE ARCHETYPES</p>
+        <h2>Eight more designs across the lifecycle</h2>
+        <p class="section-summary">These are mapped reference designs, not additional runnable workflows in this repository yet. Each calls out a useful stage, tool family, and evidence to retain.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-top"><span class="number">07</span><span class="tag ref">REFERENCE DESIGN</span></div>
+          <h3>Secret prevention and response</h3>
+          <p>Scan before commit and on pushes; pair detection with credential revocation and remediation.</p>
+          <div class="card-meta"><span>TOOLS</span> Gitleaks · TruffleHog · push protection</div>
+          <div class="card-meta"><span>EVIDENCE</span> Redacted finding · rotation status</div>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="number">08</span><span class="tag ref">REFERENCE DESIGN</span></div>
+          <h3>Dependency change policy</h3>
+          <p>Review new or upgraded packages on the pull request, then refresh full dependency risk regularly.</p>
+          <div class="card-meta"><span>TOOLS</span> Dependency Review · OSV-Scanner</div>
+          <div class="card-meta"><span>EVIDENCE</span> Package diff · advisory · fix version</div>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="number">09</span><span class="tag ref">REFERENCE DESIGN</span></div>
+          <h3>Infrastructure policy gate</h3>
+          <p>Inspect infrastructure and CI configuration in the pull request and before applying a plan.</p>
+          <div class="card-meta"><span>TOOLS</span> Checkov · Trivy config · KICS</div>
+          <div class="card-meta"><span>EVIDENCE</span> Plan · policy report · exception</div>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="number">10</span><span class="tag ref">REFERENCE DESIGN</span></div>
+          <h3>Fast passive DAST</h3>
+          <p>Scan an ephemeral application on a pull request; reserve active scans for authorized test environments.</p>
+          <div class="card-meta"><span>TOOLS</span> OWASP ZAP baseline · StackHawk</div>
+          <div class="card-meta"><span>EVIDENCE</span> Report tied to build and target</div>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="number">11</span><span class="tag ref">REFERENCE DESIGN</span></div>
+          <h3>API contract and security tests</h3>
+          <p>Validate API schema changes and exercise contract behavior before release.</p>
+          <div class="card-meta"><span>TOOLS</span> Schemathesis · ZAP API · 42Crunch</div>
+          <div class="card-meta"><span>EVIDENCE</span> API spec · contract findings</div>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="number">12</span><span class="tag ref">REFERENCE DESIGN</span></div>
+          <h3>Fuzz and property testing</h3>
+          <p>Run bounded input exploration in CI and preserve crashes as regression tests.</p>
+          <div class="card-meta"><span>TOOLS</span> AFL++ · libFuzzer · Jazzer</div>
+          <div class="card-meta"><span>EVIDENCE</span> Crash input · reproducer · coverage</div>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="number">13</span><span class="tag ref">REFERENCE DESIGN</span></div>
+          <h3>Kubernetes deployment guardrails</h3>
+          <p>Check rendered manifests in pull requests and enforce policy when workloads enter a cluster.</p>
+          <div class="card-meta"><span>TOOLS</span> Kubescape · Kyverno · OPA Gatekeeper</div>
+          <div class="card-meta"><span>EVIDENCE</span> Manifest · policy · admission result</div>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="number">14</span><span class="tag ref">REFERENCE DESIGN</span></div>
+          <h3>Cloud posture and runtime response</h3>
+          <p>Continuously monitor deployed resources and route prioritized alerts to operational owners.</p>
+          <div class="card-meta"><span>TOOLS</span> CSPM/CNAPP · Falco · SIEM/SOAR</div>
+          <div class="card-meta"><span>EVIDENCE</span> Alert · owner · SLA · incident</div>
+        </article>
+      </div>
+      <p class="reference-note">See the <a href="https://github.com/gitAkaal/devsecops-pipeline-demo/blob/main/docs/pipeline-profiles.md">pipeline guide</a> for the full placement notes and the <a href="security-tools.html">security-tool map</a> for more product families.</p>
+    </section>
+
     <section class="evidence-section" id="evidence">
       <div class="evidence-copy">
         <p class="eyebrow">KEEP THE EVIDENCE</p>
@@ -130,6 +209,7 @@
         <a href="https://dora.dev/capabilities/"><span>DORA</span>Delivery capabilities</a>
         <a href="https://csrc.nist.gov/pubs/sp/800/218/final"><span>NIST</span>Secure Software Development Framework</a>
         <a href="https://slsa.dev/spec/v1.1/levels"><span>SLSA</span>Build levels and provenance</a>
+        <a href="https://docs.github.com/en/code-security/getting-started/github-security-features"><span>GITHUB</span>Security features and availability</a>
         <a href="https://docs.github.com/en/actions/reference/security/secure-use"><span>GITHUB</span>Secure use of Actions</a>
       </div>
       <p class="reference-note">These frameworks describe practices and assurance goals; they do not prescribe a universal number of workflows.</p>
