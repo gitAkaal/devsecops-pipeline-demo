@@ -1,0 +1,64 @@
+name: Container supply chain
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-inspect:
+    name: Build, inventory, and scan images
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build images locally (do not publish)
+        run: |
+          docker build --tag wordstop-python:${{ github.sha }} -f Dockerfile .
+          docker build --tag wordstop-java:${{ github.sha }} -f java_wordstop/Dockerfile .
+      - name: Generate Python image SBOM
+        uses: anchore/sbom-action@f8bdd1d8ac5e901a77a92f111440fdb1b593736b # v0.20.6
+        with:
+          image: wordstop-python:${{ github.sha }}
+          format: spdx-json
+          output-file: python-image.spdx.json
+          upload-artifact: false
+      - name: Generate Java image SBOM
+        uses: anchore/sbom-action@f8bdd1d8ac5e901a77a92f111440fdb1b593736b # v0.20.6
+        with:
+          image: wordstop-java:${{ github.sha }}
+          format: spdx-json
+          output-file: java-image.spdx.json
+          upload-artifact: false
+      - name: Scan Python image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: wordstop-python:${{ github.sha }}
+          format: json
+          output: trivy-python.json
+          severity: HIGH,CRITICAL
+          exit-code: "0"
+      - name: Scan Java image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: wordstop-java:${{ github.sha }}
+          format: json
+          output: trivy-java.json
+          severity: HIGH,CRITICAL
+          exit-code: "0"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: always()
+        with:
+          name: container-supply-chain-evidence
+          path: |
+            python-image.spdx.json
+            java-image.spdx.json
+            trivy-python.json
+            trivy-java.json
+          if-no-files-found: warn
