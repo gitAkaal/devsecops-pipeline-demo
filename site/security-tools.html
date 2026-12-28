@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A curated DevSecOps security-tool map showing where control families fit, what they do, and representative open-source and commercial options.">
+  <meta property="og:title" content="DevSecOps Security Tool Map">
+  <meta property="og:description" content="Map security tools to the software lifecycle, from design and pull requests to deployment and runtime.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gitakaal.github.io/devsecops-pipeline-demo/security-tools.html">
+  <meta name="theme-color" content="#ffffff">
+  <title>Security Tool Map — DevSecOps Pipeline Patterns</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="mark" href="index.html">DevSecOps Patterns</a>
+    <nav aria-label="Page navigation">
+      <a href="index.html#patterns">Runnable patterns</a>
+      <a href="#tool-map">Tool map</a>
+      <a href="https://github.com/gitAkaal/devsecops-pipeline-demo">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">A CURATED FIELD GUIDE</p>
+      <h1>Put each control <span class="accent">where it works.</span></h1>
+      <p class="intro">Security is broader than CI scanners. Use this map to place controls across design, developer feedback, pull requests, builds, release, deployment, and live operations.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="index.html#patterns">See runnable examples</a>
+        <a class="button secondary" href="https://github.com/gitAkaal/devsecops-pipeline-demo/blob/main/docs/security-tool-map.md">Read detailed tool map</a>
+      </div>
+      <p class="tool-disclaimer">This covers 22 control families with representative examples, not every vendor, product, or SKU on the market. Product capabilities, licenses, and plan availability change. Examples are not endorsements, and most are not configured in this repository.</p>
+    </section>
+
+    <section class="section" id="tool-map">
+      <div class="section-heading">
+        <p class="eyebrow">FROM DESIGN THROUGH RUNTIME</p>
+        <h2>Security control families</h2>
+        <p class="section-summary">Choose tools based on application risks and operating needs. Do not install every scanner or treat a green build as proof of security.</p>
+      </div>
+      <div class="tool-grid">
+        <article class="tool-card">
+          <p class="tool-stage">PLAN · DESIGN</p>
+          <h3>Threat modeling</h3>
+          <p>Review trust boundaries and abuse cases when architecture changes. Keep threat models and accepted-risk decisions. Examples: <a href="https://owasp.org/www-project-threat-dragon/">OWASP Threat Dragon</a>, IriusRisk, ThreatModeler.</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-stage">IDE · PR</p>
+          <h3>Secure coding and SAST</h3>
+          <p>Find vulnerable code paths before merge. Keep source-linked findings or SARIF. Examples: CodeQL, Semgrep, SonarQube, Checkmarx, OpenText Fortify, Veracode.</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-stage">PR · MAIN · SCHEDULE</p>
+          <h3>Software composition analysis</h3>
+          <p>Find vulnerable, malicious, unsupported, or disallowed packages. Keep package, advisory, fix version, and license evidence. Examples: Dependabot, <a href="https://github.com/google/osv-scanner">OSV-Scanner</a>, Snyk, Mend, Black Duck, FOSSA, JFrog Xray.</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-stage">PR · DEPENDENCY DIFF</p>
+          <h3>Dependency and license review</h3>
+          <p>Evaluate newly added packages and obligations before merge. Keep the diff, severity decision, and exception. Examples: <a href="https://github.com/marketplace/actions/dependency-review-action">GitHub Dependency Review</a>, FOSSA, Snyk, Mend, Black Duck.</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-stage">PRE-COMMIT · PUSH · PR</p>
+          <h3>Secret detection</h3>
+          <p>Prevent credentials from entering source control; rotate any exposed key. Keep redacted findings and response status. Examples: GitHub Secret Scanning, <a href="https://github.com/gitleaks/gitleaks">Gitleaks</a>, <a href="https://github.com/trufflesecurity/trufflehog">TruffleHog</a>, GitGuardian.</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-stage">CI IDENTITY · RUNTIME</p>
+          <h3>Secrets management</h3>
+          <p>Deliver short-lived credentials to jobs and workloads instead of committing keys. Keep identity bindings and access audit trails. Examples: HashiCorp Vault, AWS Secrets Manager, Azure Key Vault, Google Secret Manager.</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-stage">API SCHEMA · PR · PRE-RELEASE</p>
+          <h3>API contract and security tests</h3>
+          <p>Check schema, input validation, and authorization expectations. Keep OpenAPI/GraphQL specs and scoped reports. Examples: Schemathesis, ZAP API Scan, 42Crunch, StackHawk, Salt Security.</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-stage">EPHEMERAL TEST · STAGING</p>
+          <h3>DAST and web testing</h3>
+          <p>Test a running application over HTTP. Keep a report tied to the build and target. Examples: <a href="https://www.zaproxy.org/">OWASP ZAP</a>, Burp Suite Enterprise, Invicti, Acunetix, HCL AppScan.</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-stage">INSTRUMENTED TEST · RUNTIME</p>
+          <h3>IAST and RASP</h3>
+          <p>Observe vulnerable paths during execution or detect selected attacks in production. Keep findings with build and test context. Examples: Contrast Assess/Protect, HCL AppScan, Seeker.</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-stage">TEST CI · SCHEDULED CAMPAIGN</p>
+          <h3>Fuzz and property testing</h3>
+          <p>Explore malformed inputs and preserve crashes as regression tests. Keep minimized inputs and coverage. Examples: AFL++, libFuzzer, Jazzer, OSS-Fuzz, Hypothesis.</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-stage">INFRA PR · PLAN REVIEW</p>
+          <h3>IaC and configuration policy</h3>
+          <p>Catch unsafe infrastructure, container, Kubernetes, and CI settings before apply. Keep plans and policy results. Examples: <a href="https://github.com/bridgecrewio/checkov">Checkov</a>, Trivy config, KICS, Snyk IaC, Wiz, Prisma Cloud.</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-stage">BUILD · BEFORE REGISTRY PROMOTION</p>
+          <h3>Container and VM image scanning</h3>
+          <p>Find vulnerable packages and risky image configuration. Keep image digest, SBOM, and report. Examples: Trivy, <a href="https://github.com/anchore/grype">Grype</a>, Clair, Anchore, Docker Scout, Aqua, Sysdig.</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-stage">BUILD · RELEASE</p>
+          <h3>SBOM, VEX, and inventory</h3>
+          <p>Record shipped components and whether vulnerabilities affect them. Keep SPDX/CycloneDX SBOMs and VEX. Examples: <a href="https://github.com/anchore/syft">Syft</a>, CycloneDX tools, SPDX tools, Dependency-Track.</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-stage">BUILD · PROMOTION · DEPLOY</p>
+          <h3>Signing and provenance</h3>
+          <p>Bind artifact digests to source and builder, then verify before deploy. Keep signatures, attestations, and verification results. Examples: <a href="https://www.sigstore.dev/">Sigstore Cosign</a>, GitHub artifact attestations, in-toto, SLSA-compatible builders.</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-stage">MANIFEST PR · ADMISSION</p>
+          <h3>Kubernetes policy</h3>
+          <p>Inspect manifests and enforce guardrails when resources enter a cluster. Keep rendered manifests and admission decisions. Examples: <a href="https://github.com/defenseunicorns/kubescape">Kubescape</a>, kube-bench, kube-linter, Kyverno, OPA Gatekeeper.</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-stage">PLAN · CLOUD CONTINUOUSLY</p>
+          <h3>Cloud posture and identity</h3>
+          <p>Find exposed services, risky IAM, and cloud misconfiguration. Keep resource IDs and remediation status. Examples: Prowler, ScoutSuite, AWS Security Hub, Defender for Cloud, Google Security Command Center, Wiz, Orca.</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-stage">AFTER DEPLOY · CONTINUOUS</p>
+          <h3>Endpoint and workload protection</h3>
+          <p>Detect suspicious behavior on hosts, containers, and workloads. Keep alerts and incident links; this is not a build gate. Examples: <a href="https://falco.org/">Falco</a>, Tetragon, Wazuh, CrowdStrike Falcon, Microsoft Defender, SentinelOne.</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-stage">FINDING INTAKE · REMEDIATION</p>
+          <h3>Vulnerability management</h3>
+          <p>Deduplicate findings, prioritize exposure, assign owners, and track SLAs. Keep source, risk rationale, exception expiry, and closure. Examples: DefectDojo, Tenable, Qualys, Rapid7, Vulcan.</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-stage">SECURITY OPERATIONS</p>
+          <h3>SIEM and SOAR</h3>
+          <p>Correlate runtime, cloud, identity, and CI alerts; automate approved responses. Keep event and investigation timelines. Examples: Splunk, Microsoft Sentinel, Elastic Security, Google SecOps, IBM QRadar.</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-stage">POLICY · EVIDENCE</p>
+          <h3>Compliance and control evidence</h3>
+          <p>Map technical checks to obligations without mistaking a scan pass for compliance. Keep control mappings and approvals. Examples: OPA/Conftest, Chef InSpec, OpenSCAP, AWS Config, Drata, Vanta.</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-stage">MOBILE BUILD · STORE RELEASE</p>
+          <h3>Mobile application security</h3>
+          <p>Review mobile code and packaged apps for platform-specific risks. Keep package digest, tested platform, and report. Examples: MobSF, NowSecure, AppSweep, Guardsquare, Checkmarx.</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-stage">DATA DESIGN · DATA PLATFORM</p>
+          <h3>Data security and DLP</h3>
+          <p>Classify sensitive data and monitor risky flows; usually a data-platform control, not a build step. Keep classification and approved-flow records. Examples: Microsoft Purview, Google Cloud DLP, Nightfall, BigID, Securiti.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="references">
+      <p class="eyebrow">CHOOSE WITH INTENT</p>
+      <h2>Measure coverage, not tool count.</h2>
+      <p>Start with risk and threat model, keep findings actionable, make exceptions time-bound, and separate CI evidence from live-operations alerts. Read the <a href="https://github.com/gitAkaal/devsecops-pipeline-demo/blob/main/docs/security-tool-map.md">detailed tool map</a> for the recommended pipeline sequence, artifact checklist, and references.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a class="mark" href="index.html">DevSecOps Patterns</a>
+    <p>Free to use. Open source. Keep the vulnerable apps isolated.</p>
+    <a href="https://github.com/gitAkaal/devsecops-pipeline-demo">Source repository</a>
+  </footer>
+</body>
+</html>
