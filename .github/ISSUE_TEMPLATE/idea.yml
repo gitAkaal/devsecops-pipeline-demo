@@ -1,0 +1,10 @@
+name: Suggest an addition
+description: A new pipeline pattern, tool or explanation
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should be added, and what would it teach?
+    validations:
+      required: true

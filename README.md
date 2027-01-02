@@ -2,12 +2,17 @@
 
 [![Security scan](https://github.com/gitAkaal/devsecops-pipeline-demo/actions/workflows/security-scan.yml/badge.svg)](https://github.com/gitAkaal/devsecops-pipeline-demo/actions/workflows/security-scan.yml)
 
-**Compare six runnable DevSecOps pipeline patterns** using the same intentionally
-vulnerable Java (Spring Boot) and Python (Flask) lab applications. The companion
-security-tool map covers 22 control families across planning, code, build,
-release, deployment, and runtime.
+**See how security checks fit into a software pipeline, from the first code change to release.**
 
-🌐 **Website:** [DevSecOps Pipeline Patterns](https://gitakaal.github.io/devsecops-pipeline-demo/)
+Two small apps, one in Java and one in Python, contain security holes on purpose. Six example pipelines
+test, scan and package them, so you can see what each kind of check does and what evidence it leaves.
+
+| If you are | Start with |
+|---|---|
+| New to the topic, or a manager deciding which checks to fund | [The website](https://gitakaal.github.io/devsecops-pipeline-demo/) |
+| A security lead comparing tools | [The security-tool map](docs/security-tool-map.md): 22 families of controls, from planning to runtime |
+| An engineer building a pipeline | [The pipeline guide](docs/pipeline-profiles.md) and the six patterns below |
+| Learning or teaching | [What is vulnerable](#what-is-vulnerable), then [Run locally](#run-locally) |
 
 > **Warning:** these apps contain deliberate security holes. Run them only on your own machine or in an isolated lab. Never deploy them.
 
@@ -102,6 +107,12 @@ Scanner findings are reported without failing the build. CI also runs the Python
 and Java test/build steps; treat failures in those steps as regressions. A hardened
 deployment should replace the demo dependencies and vulnerable implementations
 rather than suppressing scan results.
+
+## Help and contributing
+
+Questions and ideas are welcome in the [issues](https://github.com/gitAkaal/devsecops-pipeline-demo/issues).
+See [CONTRIBUTING.md](CONTRIBUTING.md) to propose a change, and [SECURITY.md](SECURITY.md) to report a
+problem privately.
 
 ## Licence
 
