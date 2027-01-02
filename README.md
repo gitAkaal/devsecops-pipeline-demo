@@ -2,10 +2,18 @@
 
 [![Security scan](https://github.com/gitAkaal/devsecops-pipeline-demo/actions/workflows/security-scan.yml/badge.svg)](https://github.com/gitAkaal/devsecops-pipeline-demo/actions/workflows/security-scan.yml)
 
-**Compare six practical DevSecOps pipeline patterns** using the same intentionally
-vulnerable Java (Spring Boot) and Python (Flask) lab applications.
+**See how security checks fit into a software pipeline, from the first code change to release.**
 
-🌐 **Website:** [DevSecOps Pipeline Patterns](https://gitakaal.github.io/devsecops-pipeline-demo/)
+Two small apps, one in Java and one in Python, contain security holes on purpose. Six example pipelines
+test, scan and package them, so you can see what each kind of check does and what evidence it leaves.
+
+| If you are | Start with |
+|---|---|
+| New to the topic, or a manager deciding which checks to fund | [The website](https://gitakaal.github.io/devsecops-pipeline-demo/) |
+| A security lead comparing tools | [The security-tool map](docs/security-tool-map.md): 22 families of controls, from planning to runtime |
+| An engineer building a pipeline | [The pipeline guide](docs/pipeline-profiles.md) and the six patterns below |
+| Anyone who prefers a picture | [Data flow diagrams](docs/data-flow.md): from a code change to evidence, and inside the two apps |
+| Learning or teaching | [What is vulnerable](#what-is-vulnerable), then [Run locally](#run-locally) |
 
 > **Warning:** these apps contain deliberate security holes. Run them only on your own machine or in an isolated lab. Never deploy them.
 
@@ -23,8 +31,15 @@ vulnerable Java (Spring Boot) and Python (Flask) lab applications.
 The scan examples are advisory because expected vulnerabilities are part of the
 lab. [`pipeline-gate.yml`](.github/workflows/pipeline-gate.yml) separately
 demonstrates advisory versus blocking policy. For full workflow details,
-artifacts, and safety guidance, see the [pipeline guide](docs/pipeline-profiles.md)
-or [open the hosted site](https://gitakaal.github.io/devsecops-pipeline-demo/).
+artifacts, and safety guidance, see the [pipeline guide](docs/pipeline-profiles.md).
+For tool placement, purpose, representative open-source/commercial options, and
+recommended evidence, see the [security-tool map](docs/security-tool-map.md) or
+[open the hosted site](https://gitakaal.github.io/devsecops-pipeline-demo/).
+
+The market changes too quickly for a complete vendor inventory. The map is a
+curated set of major tool families and examples, not an endorsement or a claim
+that every listed product is configured in this repository. It also distinguishes
+pipeline checks from controls that belong in cloud and runtime operations.
 
 ## What is vulnerable
 
@@ -80,7 +95,9 @@ mvn test
 
 The static website is published from `site/` to GitHub Pages by
 [`pages.yml`](.github/workflows/pages.yml) whenever the site or its guide changes
-on `main`.
+on `main`. For first-time setup, a repository administrator must set **Settings
+→ Pages → Build and deployment → Source** to **GitHub Actions**; the workflow
+cannot enable Pages for a repository.
 
 ## Safety and findings
 
@@ -91,6 +108,12 @@ Scanner findings are reported without failing the build. CI also runs the Python
 and Java test/build steps; treat failures in those steps as regressions. A hardened
 deployment should replace the demo dependencies and vulnerable implementations
 rather than suppressing scan results.
+
+## Help and contributing
+
+Questions and ideas are welcome in the [issues](https://github.com/gitAkaal/devsecops-pipeline-demo/issues).
+See [CONTRIBUTING.md](CONTRIBUTING.md) to propose a change, and [SECURITY.md](SECURITY.md) to report a
+problem privately.
 
 ## Licence
 
