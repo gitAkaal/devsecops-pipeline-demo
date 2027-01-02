@@ -12,6 +12,7 @@ test, scan and package them, so you can see what each kind of check does and wha
 | New to the topic, or a manager deciding which checks to fund | [The website](https://gitakaal.github.io/devsecops-pipeline-demo/) |
 | A security lead comparing tools | [The security-tool map](docs/security-tool-map.md): 22 families of controls, from planning to runtime |
 | An engineer building a pipeline | [The pipeline guide](docs/pipeline-profiles.md) and the six patterns below |
+| Anyone who prefers a picture | [Data flow diagrams](docs/data-flow.md): from a code change to evidence, and inside the two apps |
 | Learning or teaching | [What is vulnerable](#what-is-vulnerable), then [Run locally](#run-locally) |
 
 > **Warning:** these apps contain deliberate security holes. Run them only on your own machine or in an isolated lab. Never deploy them.
