@@ -1,0 +1,14 @@
+name: Something is wrong
+description: A broken workflow, a wrong explanation or a dead link
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: The security holes in the demo apps are deliberate, so please don't report those.
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+      description: Name the file, page or workflow, and say what you expected.
+    validations:
+      required: true

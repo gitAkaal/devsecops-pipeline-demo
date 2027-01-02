@@ -20,7 +20,7 @@ public class WordStopApplication {
             public void addCorsMappings(CorsRegistry registry) {
                 // Intentionally vulnerable CORS configuration
                 registry.addMapping("/**")
-                        .allowedOrigins("*")
+                        .allowedOriginPatterns("*")
                         .allowedMethods("*")
                         .allowedHeaders("*")
                         .allowCredentials(true);
